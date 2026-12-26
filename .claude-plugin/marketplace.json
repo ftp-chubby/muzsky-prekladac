@@ -1,0 +1,12 @@
+{
+  "name": "prekladac",
+  "owner": { "name": "Chubby" },
+  "metadata": { "description": "Mužský překladač: z mužštiny do lidštiny" },
+  "plugins": [
+    {
+      "name": "muzsky-prekladac",
+      "source": "./plugins/muzsky-prekladac",
+      "description": "Satirický soudní překlad mužských jednoslovných odpovědí: obhájí muže a poradí, co odepsat."
+    }
+  ]
+}
