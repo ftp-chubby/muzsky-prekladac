@@ -1,8 +1,8 @@
 # Mužský překladač
 
-Satirický soudní překlad mužských jednoslovných odpovědí: obhájí muže a poradí, co odepsat.
+Satirický překlad mužských jednoslovných odpovědí do lidštiny. Trochu ho omluví a poradí, co odepsat.
 
-Obžaloba: „Odepsal mi hm.“ Obhajoba: „Klient reagoval okamžitě a bez přípravy.“
+„Hm.“ Překlad: „Slyšel jsem zvuk.“ Na jeho obranu: zareagoval hned a bez přípravy.
 
 **Bez instalace:** https://ftp-chubby.github.io/muzsky-prekladac/
 
@@ -41,6 +41,7 @@ npx skills update muzsky-prekladac -g
 
 ## Změny
 
+- **1.3.0:** Soud zrušen. Zpátky k překladateli z mužštiny, který muže kryje jako kámoš.
 - **1.2.0:** Muž dostal obhájce. Víc satiry, u vážných věcí obhájce skládá mandát.
 - **1.1.0:** Lidštější odpovědi. Pravidla pro češtinu jsou inspirovaná skillem [humanizer](https://github.com/blader/humanizer) (Siqi Chen, licence MIT).
 - **1.0.0:** První verze.

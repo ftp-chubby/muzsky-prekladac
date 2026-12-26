@@ -6,7 +6,7 @@
     {
       "name": "muzsky-prekladac",
       "source": "./plugins/muzsky-prekladac",
-      "description": "Satirický soudní překlad mužských jednoslovných odpovědí: obhájí muže a poradí, co odepsat."
+      "description": "Satirický překlad mužských jednoslovných odpovědí do lidštiny. Trochu ho omluví a poradí, co odepsat."
     }
   ]
 }
