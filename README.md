@@ -4,6 +4,8 @@ Satirický soudní překlad mužských jednoslovných odpovědí: obhájí muže
 
 Obžaloba: „Odepsal mi hm.“ Obhajoba: „Klient reagoval okamžitě a bez přípravy.“
 
+**Bez instalace:** https://ftp-chubby.github.io/muzsky-prekladac/
+
 ## Instalace v Claude
 
 1. Na počítači otevři [claude.ai/plugins](https://claude.ai/plugins) a zvol Add, pak Add marketplace.

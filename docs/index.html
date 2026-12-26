@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mužský překladač</title>
+<meta name="description" content="Odepsal ti „hm“? Dej to k soudu. Satirický obhájce ho přeloží, obhájí a poradí, co odepsat.">
+<meta property="og:title" content="Mužský překladač"><meta property="og:description" content="Odepsal ti „hm“? Dej to k soudu."><meta property="og:type" content="website"><meta property="og:url" content="https://ftp-chubby.github.io/muzsky-prekladac/"><meta property="og:image" content="https://ftp-chubby.github.io/muzsky-prekladac/nahled.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232450dc'/%3E%3Cpath d='M5 8h22v13H15l-6 5v-5H5z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(pisma/alfa-slab-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(pisma/alfa-slab-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(pisma/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(pisma/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(pisma/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(pisma/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1020);--ink:light-dark(#11131c,#f1f2f8);--soft:light-dark(#e9eeff,#1b2145);--wall:light-dark(#2450dc,#1a369c);--red:light-dark(#c81e2b,#ff6b73);--mut:light-dark(#555b70,#a9afc6);--line:light-dark(#c9d1ec,#343c69)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,.stamp{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400}
+button,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:680px;margin:0 auto;padding-inline:16px}
+#hero{background:var(--wall);color:#fff;text-align:center;padding-top:28px}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 10px}#hero p{margin:0 auto;max-width:34ch}
+#hero svg{display:block;width:100%;height:min(42vw,300px);margin-top:16px}
+main{padding-block:22px 34px}
+label,.nad{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:84px;resize:vertical}textarea::placeholder{color:var(--mut)}
+.kam{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 8px}
+.kam a{background:var(--red);color:light-dark(#fff,#14060a);border-radius:12px;padding:15px 6px;font-size:16px;text-align:center;text-decoration:none;font-weight:600}
+.kam a+a{background:var(--wall);color:#fff}
+.mut{color:var(--mut);font-size:15px;margin:0}.mut button{background:none;border:0;padding:6px 0;color:var(--ink);text-decoration:underline}
+.nad{margin-top:28px}#rychle{display:flex;flex-wrap:wrap;gap:8px}
+#rychle button{background:var(--soft);color:var(--ink);border:0;border-radius:22px;padding:0 18px;min-height:44px;font-weight:600}#rychle button[aria-pressed=true]{background:var(--wall);color:#fff}
+#spis{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}#spis p{margin:0 0 10px}#spis small{display:block;color:var(--mut);font-size:14px}
+.stamp{width:fit-content;color:var(--red);border:3px solid var(--red);border-radius:6px;padding:6px 14px;margin:16px 0 18px;transform:rotate(-1.5deg);font-size:19px;line-height:1.25}
+#spis .odepsat{background:var(--soft);border-radius:10px;padding:12px 14px;margin:0}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;color:var(--mut);font-size:14px}footer a{color:inherit}
+</style></head><body>
+<div id="hero"><div class="in"><h1>Mužský překladač</h1><p>Odepsal ti „hm“? Dej to k soudu. Obhájce ho přeloží, obhájí a poradí, co odepsat.</p></div>
+<svg viewBox="0 0 720 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Kreslený obžalovaný říká jen hm, vedle něj zapáleně gestikuluje obhájce">
+<rect x="70" y="150" width="580" height="120" fill="#0b1d5c" opacity=".35"/>
+<!-- obhajce -->
+<path d="M455 300c-6-70 4-128 62-134 60 4 74 62 72 134z" fill="#14151c"/><path d="M517 166c34 8 60 40 58 134h14c2-72-12-130-72-134z" fill="#000"/>
+<path d="M500 168l17 26 18-26 8 6-18 126h-16l-17-126z" fill="#7da2ff"/>
+<path d="M566 190c26-20 42-52 52-92l22 7c-8 52-26 92-58 122z" fill="#14151c"/><path d="M616 100l24 7 5-14-26-8z" fill="#7da2ff"/>
+<path d="M620 86c-4-16 2-28 8-40 5-3 9 0 8 5l-4 14 18 3c6 4 4 24-6 28z" fill="#f0b48e"/>
+<rect x="506" y="140" width="24" height="34" fill="#d99870"/><ellipse cx="518" cy="112" rx="33" ry="38" fill="#f0b48e"/>
+<path d="M484 108c-4-40 20-54 40-50 22 2 32 20 27 48-6-14-14-22-26-24-16 2-30 8-41 26z" fill="#e4e6ee"/>
+<path d="M496 100l14 4M526 104l14-6" stroke="#5a5d6b" stroke-width="5" stroke-linecap="round"/><circle cx="506" cy="113" r="3.5" fill="#14151c"/><circle cx="532" cy="113" r="3.5" fill="#14151c"/>
+<ellipse cx="520" cy="133" rx="11" ry="8" fill="#7a1b22"/>
+<!-- klient -->
+<path d="M212 300c-4-66 12-112 84-116 72 4 90 50 86 116z" fill="#e63b3f"/><path d="M330 189c36 12 54 50 52 111h-28c4-50-4-86-24-111z" fill="#b5242c"/>
+<rect x="280" y="150" width="34" height="44" rx="10" fill="#c98a62"/><ellipse cx="297" cy="118" rx="42" ry="47" fill="#e6a77c"/>
+<path d="M255 124c0 46 24 56 42 56s42-10 42-56c-6 16-14 20-24 18-10-4-26-4-36 0-10 2-18-2-24-18z" fill="#4a2b1b"/>
+<path d="M252 112c-6-44 22-58 48-56 28 0 46 18 41 56-6-18-14-26-26-30-22 6-46 8-63 30z" fill="#4a2b1b"/>
+<path d="M272 104h16M306 104h16" stroke="#4a2b1b" stroke-width="5" stroke-linecap="round"/><circle cx="281" cy="115" r="4" fill="#14151c"/><circle cx="314" cy="115" r="4" fill="#14151c"/><path d="M286 152h22" stroke="#e6a77c" stroke-width="4" stroke-linecap="round"/>
+<!-- bublina -->
+<path d="M96 40h112a18 18 0 0 1 18 18v44l22 22-34-6H96a18 18 0 0 1-18-18V58a18 18 0 0 1 18-18z" fill="#fff"/><text x="150" y="94" text-anchor="middle" font-family="Alfa Slab One,Rockwell,serif" font-size="42" fill="#11131c">Hm.</text>
+<!-- lavice -->
+<rect x="40" y="226" width="640" height="16" rx="4" fill="#e2a063"/><rect x="54" y="242" width="612" height="58" fill="#b8703a"/><path d="M74 254h170v46H74zM275 254h170v46H275zM476 254h170v46H476z" fill="#96552a"/>
+<rect x="250" y="208" width="30" height="20" rx="4" fill="#14151c"/><path d="M590 226v-14h46v14z" fill="#fff"/><path d="M590 219h46" stroke="#c9d1ec" stroke-width="2"/>
+</svg></div>
+<main class="in"><label for="vstup">Co ti odepsal?</label><textarea id="vstup" maxlength="1200" placeholder="Navrhla jsem těstoviny a on že hm…"></textarea>
+<div class="kam"><a id="gpt" href="https://chatgpt.com/?q=Bu%C4%8F%20Mu%C5%BEsk%C3%BD%20p%C5%99eklada%C4%8D%3A%20satirick%C3%BD%20obh%C3%A1jce%20mu%C5%BEe%20ex%20offo.%20Nap%C3%AD%C5%A1u%20ti%2C%20co%20mi%20odepsal%20%28t%C5%99eba%20%E2%80%9Ehm%E2%80%9C%29%2C%20a%20ty%20odpov%C3%AD%C5%A1%20smrteln%C4%9B%20v%C3%A1%C5%BEn%C4%9B%2C%20%C3%BA%C5%99edn%C4%9B%20a%20do%20130%20slov%3A%20Origin%C3%A1l%2C%20%C3%9A%C5%99edn%C3%AD%20p%C5%99eklad%20%28prost%C3%BD%20v%C3%BDznam%29%2C%20Obhajoba%20%28h%C3%A1j%C3%AD%C5%A1%20ho%20tak%2C%20%C5%BEe%20mu%20trochu%20p%C5%99it%C3%AD%C5%BE%C3%AD%C5%A1%29%2C%20Poleh%C4%8Duj%C3%ADc%C3%AD%20okolnost%2C%20Rozsudek%2C%20Co%20odepsat%20%281%E2%80%932%20norm%C3%A1ln%C3%AD%20v%C4%9Bty%20jako%20z%20mobilu%2C%20bez%20vtipu%20a%20her%29.%20Vtipkuj%20o%20n%C4%9Bm%20a%20o%20soudu%2C%20ne%20o%20mn%C4%9B.%20Ne%C4%8Dte%C5%A1%20my%C5%A1lenky.%20U%20nev%C4%9Bry%2C%20l%C5%BE%C3%AD%2C%20poni%C5%BEov%C3%A1n%C3%AD%20nebo%20kdy%C5%BE%20jsem%20smutn%C3%A1%20ho%20nehaj%2C%20vynech%20form%C3%A1t%20a%20mluv%20na%20rovinu.%20U%20strachu%2C%20n%C3%A1sil%C3%AD%20nebo%20kontroly%20v%C3%A1%C5%BEn%C4%9B%20nab%C3%ADdni%20pomoc%2C%20v%20nebezpe%C4%8D%C3%AD%20linku%20112.%20Te%C4%8F%20jen%20jednou%20v%C4%9Btou%20p%C5%99evezmi%20obhajobu%20a%20%C5%99ekni%20si%20o%20prvn%C3%AD%20p%C5%99%C3%ADpad." target="_blank" rel="noopener">Žalovat v ChatGPT</a><a id="claude" href="https://claude.ai/new?q=Bu%C4%8F%20Mu%C5%BEsk%C3%BD%20p%C5%99eklada%C4%8D%3A%20satirick%C3%BD%20obh%C3%A1jce%20mu%C5%BEe%20ex%20offo.%20Nap%C3%AD%C5%A1u%20ti%2C%20co%20mi%20odepsal%20%28t%C5%99eba%20%E2%80%9Ehm%E2%80%9C%29%2C%20a%20ty%20odpov%C3%AD%C5%A1%20smrteln%C4%9B%20v%C3%A1%C5%BEn%C4%9B%2C%20%C3%BA%C5%99edn%C4%9B%20a%20do%20130%20slov%3A%20Origin%C3%A1l%2C%20%C3%9A%C5%99edn%C3%AD%20p%C5%99eklad%20%28prost%C3%BD%20v%C3%BDznam%29%2C%20Obhajoba%20%28h%C3%A1j%C3%AD%C5%A1%20ho%20tak%2C%20%C5%BEe%20mu%20trochu%20p%C5%99it%C3%AD%C5%BE%C3%AD%C5%A1%29%2C%20Poleh%C4%8Duj%C3%ADc%C3%AD%20okolnost%2C%20Rozsudek%2C%20Co%20odepsat%20%281%E2%80%932%20norm%C3%A1ln%C3%AD%20v%C4%9Bty%20jako%20z%20mobilu%2C%20bez%20vtipu%20a%20her%29.%20Vtipkuj%20o%20n%C4%9Bm%20a%20o%20soudu%2C%20ne%20o%20mn%C4%9B.%20Ne%C4%8Dte%C5%A1%20my%C5%A1lenky.%20U%20nev%C4%9Bry%2C%20l%C5%BE%C3%AD%2C%20poni%C5%BEov%C3%A1n%C3%AD%20nebo%20kdy%C5%BE%20jsem%20smutn%C3%A1%20ho%20nehaj%2C%20vynech%20form%C3%A1t%20a%20mluv%20na%20rovinu.%20U%20strachu%2C%20n%C3%A1sil%C3%AD%20nebo%20kontroly%20v%C3%A1%C5%BEn%C4%9B%20nab%C3%ADdni%20pomoc%2C%20v%20nebezpe%C4%8D%C3%AD%20linku%20112.%20Te%C4%8F%20jen%20jednou%20v%C4%9Btou%20p%C5%99evezmi%20obhajobu%20a%20%C5%99ekni%20si%20o%20prvn%C3%AD%20p%C5%99%C3%ADpad." target="_blank" rel="noopener">Žalovat v Claude</a></div>
+<p class="mut">Otevře se chat s hotovou zprávou, stačí ji odeslat. Nevyplnila se? <button id="kopie" type="button">Zkopíruj ji</button></p>
+<div class="nad">Nebo rozsudek hned tady</div><div id="rychle"></div><div id="spis" aria-live="polite" hidden></div></main>
+<footer><div class="in">Satira, myšlenky nečte. Nepiš celá jména. V nebezpečí volej 112. <a href="https://github.com/ftp-chubby/muzsky-prekladac">Plugin pro nadšence</a></div></footer>
+<script type="text/plain" id="pokyny">Buď Mužský překladač: satirický obhájce muže ex offo. Napíšu ti, co mi odepsal (třeba „hm“), a ty odpovíš smrtelně vážně, úředně a do 130 slov: Originál, Úřední překlad (prostý význam), Obhajoba (hájíš ho tak, že mu trochu přitížíš), Polehčující okolnost, Rozsudek, Co odepsat (1–2 normální věty jako z mobilu, bez vtipu a her). Vtipkuj o něm a o soudu, ne o mně. Nečteš myšlenky. U nevěry, lží, ponižování nebo když jsem smutná ho nehaj, vynech formát a mluv na rovinu. U strachu, násilí nebo kontroly vážně nabídni pomoc, v nebezpečí linku 112. Teď jen jednou větou převezmi obhajobu a řekni si o první případ.</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const SLOVNIK={
+"Hm.":["Slyšel jsem zvuk.","Klient reagoval okamžitě, bez přípravy a bez právního zástupce. Víc od něj nemůže žádat ani ústava.","Zvuk vydal s otevřenýma očima.","Nevinen pro nedostatek slov.","hm jako ano, nebo hm jako že mám zavolat pozdějc?"],
+"Ok.":["Souhlasím.","Klient přijal návrh v plném rozsahu a opatřil jej tečkou. Tečka není zlost, je to interpunkce.","Mohl poslat jen palec.","Nevinen, ať si to ale zapíše do kalendáře.","super, beru to jako domluvený"],
+"Nic.":["Nic. Případně něco, co zatím neumím pojmenovat.","Klient byl dotázán, co mu je, a vypověděl pravdu. Prohlídka jeho hlavy nic neobjevila.","Odpověděl dřív, než dořekla otázku.","Zproštěn, s doporučením zeptat se znovu po večeři.","dobře, kdyby něco, jsem tady"],
+"Uvidíme.":["Spíš ne.","Klient šetrně odložil špatnou zprávu na neurčito, aby nikomu nezkazil den. Zkazil jen víkend.","Neřekl, kdy uvidíme, ani co.","Odročeno.","potřebuju to vědět do pátku, tak mi prosím napiš ano nebo ne"],
+"Za chvilku.":["Dnes, případně letos.","Termín nebyl nikdy písemně stvrzen. Obhajoba upozorňuje, že chvilka není v zákoně definována.","V době výroku ležel, tedy šetřil síly.","Podmíněně, se zkušební dobou do večera.","stihneš to do osmi? pak to potřebuju mít hotový"],
+"Jak chceš.":["Je mi to jedno, nebo jsem to vzdal. Rozhoduje tón.","Klient předal rozhodovací pravomoc kompetentnější osobě. Ve firmách se tomu říká leadership.","Druhou možnost neslyšel.","Nevinen, ztrácí však právo si stěžovat.","tak já vyberu, ale pak nechci slyšet, že jsi chtěl něco jinýho"]};
+const text=()=>{const p=$("pokyny").textContent,v=$("vstup").value.trim();return v?p.replace(/ Teď jen jednou větou[^]*$/,"")+"\n\nPrvní případ: "+v:p};
+const odkazy=()=>{const q=encodeURIComponent(text());$("gpt").href="https://chatgpt.com/?q="+q;$("claude").href="https://claude.ai/new?q="+q};
+$("vstup").addEventListener("input",odkazy);odkazy();
+$("kopie").onclick=async()=>{try{await navigator.clipboard.writeText(text());$("kopie").textContent="Zkopírováno, vlož do chatu"}catch{$("kopie").textContent="Kopírování tu nejde"}setTimeout(()=>$("kopie").textContent="Zkopíruj ji",4000)};
+const N=["Úřední překlad","Obhajoba","Polehčující okolnost","","Co odepsat"];
+for(const k in SLOVNIK){const b=document.createElement("button");b.type="button";b.textContent=k;b.setAttribute("aria-pressed","false");b.onclick=()=>{
+document.querySelectorAll("#rychle button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+$("spis").replaceChildren(...SLOVNIK[k].map((t,i)=>{const p=document.createElement(i===3?"div":"p");if(i===3){p.className="stamp";p.textContent=t;return p}if(i===4)p.className="odepsat";const s=document.createElement("small");s.textContent=N[i];p.append(s,t);return p}));$("spis").hidden=false};$("rychle").append(b)}
+}
+</script></body></html>
